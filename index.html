@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYESHA AI</title>
+
+<style>
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+header {
+  padding: 22px;
+  color: #63aaff;
+  font-size: 28px;
+  font-weight: bold;
+}
+.character {
+  margin: 25px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #243b60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 85px;
+}
+#chat {
+  padding: 15px;
+  height: 250px;
+  overflow-y: auto;
+  text-align: left;
+}
+.message {
+  background: #263b59;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.input-area {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+}
+button {
+  background: #1685ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+<header>AYESHA AI</header>
+
+<div class="character">👧🏻</div>
+<h2>Hello! Main Ayesha hoon.</h2>
+<p>Chalo baatein karte hain!</p>
+
+<div id="chat">
+  <div class="message">Ayesha: Hello! Kaise ho?</div>
+</div>
+
+<div class="input-area">
+  <input id="msg" placeholder="Mujhse kuch bolo...">
+  <button onclick="sendMsg()">Send</button>
+</div>
+
+<script>
+function sendMsg() {
+  let input = document.getElementById("msg");
+  let chat = document.getElementById("chat");
+
+  if(input.value.trim() === "") return;
+
+  chat.innerHTML +=
+  '<div class="message">You: ' +
+  input.value.replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+  '</div>';
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
+
+ 
